@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --background: 40 33% 98%;
+  --foreground: 0 0% 10%;
+  --primary: 352 42% 32%;
+  --primary-foreground: 40 33% 98%;
+  --accent: 45 62% 53%;
+  --muted: 36 20% 90%;
+  --muted-foreground: 0 0% 40%;
+  --border: 352 20% 85%;
+  --card: 0 0% 100%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-card: hsl(var(--card));
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-playfair), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    @apply min-h-full font-sans text-foreground antialiased;
+    background-color: hsl(var(--background));
+    background-image: radial-gradient(circle at 1px 1px, #d4af37 1px, transparent 0),
+      radial-gradient(circle at 1px 1px, #d4af37 1px, transparent 0);
+    background-size: 20px 20px, 20px 20px;
+    background-position: 0 0, 10px 10px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading), ui-serif, Georgia, serif;
+  }
+}
+
+@layer components {
+  .card-boutique {
+    @apply rounded-sm border border-border bg-card transition-all duration-200;
+    box-shadow: 4px 4px 0 hsl(352 42% 32% / 0.12);
+  }
+
+  .card-boutique:hover {
+    @apply -translate-y-0.5;
+    box-shadow: 6px 6px 0 hsl(352 42% 32% / 0.14);
+  }
+
+  .input-underline {
+    @apply w-full border-0 border-b-2 border-primary/25 bg-transparent px-0 py-3 font-heading text-2xl text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-0 md:text-3xl;
+  }
+
+  .input-underline-sm {
+    @apply w-full border-0 border-b border-primary/20 bg-transparent px-0 py-2 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-0;
+  }
+}
